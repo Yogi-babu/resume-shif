@@ -1,0 +1,28 @@
+Alex Rivera
+alex.rivera@email.com | (555) 010-2244 | Portland, OR
+linkedin.com/in/alexrivera
+
+SUMMARY
+Full-stack engineer with 5 years building web applications in TypeScript, React, and Node.js. Focus on API design, developer experience, and reliable delivery.
+
+SKILLS
+TypeScript, JavaScript, React, Next.js, Node.js, PostgreSQL, REST APIs, Git, Jest, CI/CD
+
+EXPERIENCE
+
+Northwind Labs — Software Engineer
+Jan 2021 – Present
+• Built customer-facing dashboards in React and TypeScript used by 12k monthly active users.
+• Designed REST APIs in Node.js with PostgreSQL; reduced p95 latency by 18% through query tuning.
+• Partnered with product to ship features on two-week sprints; maintained 95%+ on-time delivery.
+
+Brightline Co — Junior Developer
+Jun 2019 – Dec 2020
+• Implemented UI components and unit tests for an internal admin portal.
+• Fixed production bugs and improved error logging across the checkout flow.
+
+EDUCATION
+State University — B.S. Computer Science, 2019
+
+CERTIFICATIONS
+AWS Certified Cloud Practitioner, 2022

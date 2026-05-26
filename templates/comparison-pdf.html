@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Comparison - {{jobTitle}}</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.5;
+      color: #000000;
+      background: #ffffff;
+      padding: 0.5in;
+    }
+
+    .container {
+      max-width: 11in;
+      margin: 0 auto;
+      background: white;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      border-bottom: 3px solid #000000;
+      padding-bottom: 0.25in;
+      margin-bottom: 0.3in;
+    }
+
+    .header h1 {
+      font-size: 20pt;
+      font-weight: bold;
+      margin-bottom: 0.05in;
+      color: #000000;
+    }
+
+    .header .subtitle {
+      font-size: 12pt;
+      color: #666666;
+      margin-bottom: 0.1in;
+    }
+
+    .header .company-info {
+      font-size: 10pt;
+      color: #555;
+    }
+
+    /* Score Section */
+    .score-section {
+      display: flex;
+      gap: 0.3in;
+      margin-bottom: 0.3in;
+      background: #ffffff;
+      padding: 0.2in;
+      border-radius: 4px;
+    }
+
+    .score-card {
+      flex: 1;
+      border: 1px solid #e6e6e6;
+      padding: 0.15in;
+      background: #ffffff;
+      text-align: center;
+      border-radius: 3px;
+    }
+
+    .score-label {
+      font-size: 9pt;
+      color: #666666;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.05in;
+    }
+
+    .score-value {
+      font-size: 28pt;
+      font-weight: bold;
+      color: #000000;
+    }
+
+    .score-value.improved {
+      color: #000000;
+    }
+
+    .score-explanation {
+      font-size: 8pt;
+      color: #555;
+      margin-top: 0.05in;
+      line-height: 1.3;
+      text-align: left;
+    }
+
+    /* JD Summary */
+    .jd-summary {
+      background: #f6f6f6;
+      padding: 0.15in;
+      margin-bottom: 0.25in;
+      border-left: 3px solid #000000;
+      border-radius: 3px;
+    }
+
+    .jd-summary-title {
+      font-size: 10pt;
+      font-weight: bold;
+      margin-bottom: 0.08in;
+      color: #000000;
+    }
+
+    .jd-summary-content {
+      font-size: 9pt;
+      line-height: 1.4;
+    }
+
+    .summary-group {
+      margin-bottom: 0.1in;
+    }
+
+    .group-label {
+      font-weight: bold;
+      color: #222222;
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .group-items {
+      font-size: 9pt;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.15in;
+      margin-top: 0.03in;
+    }
+
+    .item-tag {
+      background: #000000;
+      color: #ffffff;
+      padding: 0.02in 0.08in;
+      border-radius: 3px;
+      font-size: 8pt;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 12pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid #222222;
+      padding-bottom: 0.08in;
+      margin-top: 0.2in;
+      margin-bottom: 0.15in;
+      color: #000000;
+    }
+
+    /* Comparison Table */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 0.2in;
+      font-size: 9pt;
+      line-height: 1.4;
+    }
+
+    .comparison-entry {
+      margin-bottom: 0.2in;
+      border: 1px solid #e6e6e6;
+      padding: 0.1in;
+      border-radius: 3px;
+    }
+
+    .comparison-entry-header {
+      font-weight: bold;
+      color: #000000;
+      margin-bottom: 0.08in;
+      font-size: 10pt;
+    }
+
+    .comparison-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.1in;
+    }
+
+    .comparison-col {
+      flex: 1;
+    }
+
+    .column-label {
+      font-size: 8.5pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #666666;
+      margin-bottom: 0.05in;
+      letter-spacing: 0.05em;
+    }
+
+    .column-label.original {
+      color: #777777;
+    }
+
+    .column-label.tailored {
+      color: #000000;
+    }
+
+    .bullet-text {
+      font-size: 8.5pt;
+      line-height: 1.35;
+      padding: 0.08in;
+      background: #ffffff;
+      border-radius: 2px;
+      border: 1px solid #f6f6f6;
+    }
+
+    .bullet-text.changed {
+      background: #ffffff;
+      border: 1px solid #e6e6e6;
+    }
+
+    .bullet-metadata {
+      font-size: 7.5pt;
+      color: #666666;
+      margin-top: 0.04in;
+      font-style: italic;
+    }
+
+    .metadata-item {
+      display: inline;
+      margin-right: 0.1in;
+    }
+
+    .confidence-high {
+      color: #000000;
+    }
+
+    .confidence-medium {
+      color: #777777;
+    }
+
+    .confidence-low {
+      color: #444444;
+    }
+
+    /* Gap Table */
+    .gap-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8pt;
+      margin-bottom: 0.2in;
+    }
+
+    .gap-table th,
+    .gap-table td {
+      border: 1px solid #e6e6e6;
+      padding: 0.06in 0.08in;
+      text-align: left;
+    }
+
+    .gap-table th {
+      background: #222222;
+      color: #ffffff;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 7pt;
+      letter-spacing: 0.05em;
+    }
+
+    .gap-table tr:nth-child(even) {
+      background: #ffffff;
+    }
+
+    .gap-importance {
+      font-weight: bold;
+      padding: 0.02in 0.05in;
+      border-radius: 2px;
+      display: inline-block;
+      font-size: 7pt;
+      text-transform: uppercase;
+    }
+
+    .importance-high {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .importance-medium {
+      background: #666666;
+      color: #ffffff;
+    }
+
+    .importance-low {
+      background: #999999;
+      color: #ffffff;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 2px solid #e6e6e6;
+      margin-top: 0.3in;
+      padding-top: 0.15in;
+      font-size: 8pt;
+      color: #666666;
+      line-height: 1.4;
+    }
+
+    .footer-disclaimer {
+      background: #ffffff;
+      padding: 0.1in;
+      border-left: 3px solid #000000;
+      margin-bottom: 0.1in;
+      border-radius: 2px;
+    }
+
+    .footer-warning {
+      font-weight: bold;
+      color: #000000;
+    }
+
+    /* Page break */
+    @media print {
+      .page-break {
+        page-break-before: always;
+      }
+    }
+
+    @page {
+      margin: 0.5in;
+      size: letter;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>Resume Comparison Analysis</h1>
+      <div class="subtitle">{{jobTitle}}</div>
+      {{#if company}}<div class="company-info">{{company}}</div>{{/if}}
+    </div>
+
+    <!-- Scores -->
+    <div class="score-section">
+      <div class="score-card">
+        <div class="score-label">Original Match</div>
+        <div class="score-value">{{originalScore}}</div>
+        <div class="score-explanation">{{originalExplanation}}</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Tailored Match</div>
+        <div class="score-value {{#if tailoredImproved}}improved{{/if}}">{{tailoredScore}}</div>
+        <div class="score-explanation">{{tailoredExplanation}}</div>
+      </div>
+    </div>
+
+    <!-- JD Summary -->
+    <div class="jd-summary">
+      <div class="jd-summary-title">Job Requirements Summary</div>
+      <div class="jd-summary-content">
+        {{#if requiredSkills}}
+        <div class="summary-group">
+          <div class="group-label">Required Skills</div>
+          <div class="group-items">
+            {{#each requiredSkills}}
+            <span class="item-tag">{{this}}</span>
+            {{/each}}
+          </div>
+        </div>
+        {{/if}}
+
+        {{#if preferredSkills}}
+        <div class="summary-group">
+          <div class="group-label">Preferred Skills</div>
+          <div class="group-items">
+            {{#each preferredSkills}}
+            <span class="item-tag">{{this}}</span>
+            {{/each}}
+          </div>
+        </div>
+        {{/if}}
+
+        {{#if tools}}
+        <div class="summary-group">
+          <div class="group-label">Tools & Technologies</div>
+          <div class="group-items">
+            {{#each tools}}
+            <span class="item-tag">{{this}}</span>
+            {{/each}}
+          </div>
+        </div>
+        {{/if}}
+
+        {{#if seniorityLevel}}
+        <div class="summary-group">
+          <div class="group-label">Seniority Level</div>
+          <div style="font-size: 9pt; margin-top: 0.03in;">{{seniorityLevel}}</div>
+        </div>
+        {{/if}}
+      </div>
+    </div>
+
+    <!-- Bullet Comparison -->
+    <div class="section-title">Experience Comparison</div>
+    {{#each tailoredExperience}}
+    <div class="comparison-entry">
+      <div class="comparison-entry-header">
+        {{this.title}} · {{this.company}}
+      </div>
+      <div class="comparison-columns">
+        {{#each this.bullets}}
+        <div class="comparison-col">
+          <div class="column-label {{#if this.changed}}tailored{{else}}original{{/if}}">
+            {{#if this.changed}}Tailored{{else}}Original{{/if}}
+          </div>
+          <div class="bullet-text {{#if this.changed}}changed{{/if}}">
+            {{#if this.changed}}{{this.tailored}}{{else}}{{this.original}}{{/if}}
+          </div>
+          {{#if this.changed}}
+          <div class="bullet-metadata">
+            {{#if this.confidence}}
+            <span class="metadata-item confidence-{{this.confidence}}">Confidence: {{this.confidence}}</span>
+            {{/if}}
+            {{#if this.keywordsAddressed}}
+            <span class="metadata-item">Keywords: {{this.keywordsAddressed}}</span>
+            {{/if}}
+          </div>
+          {{/if}}
+        </div>
+        {{/each}}
+      </div>
+    </div>
+    {{/each}}
+
+    <!-- Gap Analysis Table -->
+    {{#if gaps}}
+    <div class="section-title">Gap Analysis</div>
+    <table class="gap-table">
+      <thead>
+        <tr>
+          <th style="width: 20%;">Gap Name</th>
+          <th style="width: 10%;">Importance</th>
+          <th style="width: 35%;">JD Evidence</th>
+          <th style="width: 35%;">Resume Evidence / Suggested Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each gaps}}
+        <tr>
+          <td><strong>{{this.name}}</strong></td>
+          <td>
+            <span class="gap-importance importance-{{this.importance}}">{{this.importance}}</span>
+          </td>
+          <td>{{this.jdEvidence}}</td>
+          <td>
+            <div>{{this.resumeEvidence}}</div>
+            <div style="margin-top: 0.03in; font-style: italic; color: #555;">
+              {{this.suggestedAction}}
+            </div>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{/if}}
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-disclaimer">
+        <span class="footer-warning">⚠️ Verification Required:</span> All tailored content has been AI-assisted.
+        <strong>You must personally verify every change before submitting.</strong> Resume Shapeshifter makes no
+        guarantees about ATS compatibility or hiring outcomes. False claims can result in immediate rejection or
+        termination.
+      </div>
+      {{#if guardrailWarnings}}
+      <div style="margin-top:0.08in; padding:0.06in; border-left:3px solid #000000; background:#ffffff; border-radius:2px;">
+        <strong>Guardrail Warnings:</strong>
+        <ul style="margin-top:0.04in; margin-left:0.8rem;">
+          {{#each guardrailWarnings}}
+            <li>{{this}}</li>
+          {{/each}}
+        </ul>
+      </div>
+      {{/if}}
+      <div>
+        <strong>Generated by Resume Shapeshifter</strong> — Truthful, explainable resume tailoring.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

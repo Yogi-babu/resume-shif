@@ -1,0 +1,33 @@
+Senior Full Stack Engineer — Horizon Analytics
+
+Horizon Analytics is hiring a Senior Full Stack Engineer to build customer-facing analytics products.
+
+Required skills:
+- 5+ years professional software development
+- Strong TypeScript and React experience
+- Node.js and REST API design
+- PostgreSQL or similar relational databases
+- Experience with Next.js or modern frontend frameworks
+
+Preferred skills:
+- Next.js App Router
+- CI/CD and automated testing
+- Cloud deployment (AWS)
+
+Responsibilities:
+- Design and implement full-stack features for analytics dashboards
+- Collaborate with product and design on roadmap delivery
+- Improve API performance and observability
+- Mentor junior engineers on code quality and testing
+
+Qualifications:
+- Bachelor's degree in CS or equivalent experience
+- Track record shipping production web applications
+
+Tools: TypeScript, React, Node.js, PostgreSQL, Git, Jest
+
+Keywords: full stack, TypeScript, React, Node.js, REST, PostgreSQL, Next.js, dashboards, APIs
+
+Seniority: Senior (5+ years)
+
+Domain: B2B SaaS, data analytics, customer-facing web applications

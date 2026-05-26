@@ -1,0 +1,185 @@
+{
+  "id": "a1b2c3d4-e5f6-4789-a012-3456789abcde",
+  "createdAt": "2025-05-24T18:00:00.000Z",
+  "status": "tailored",
+  "resume": {
+    "contact": {
+      "name": "Alex Rivera",
+      "email": "alex.rivera@email.com",
+      "phone": "(555) 010-2244",
+      "location": "Portland, OR",
+      "linkedin": "linkedin.com/in/alexrivera"
+    },
+    "summary": "Full-stack engineer with 5 years building web applications in TypeScript, React, and Node.js. Focus on API design, developer experience, and reliable delivery.",
+    "skills": [
+      "TypeScript",
+      "JavaScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "PostgreSQL",
+      "REST APIs",
+      "Git",
+      "Jest",
+      "CI/CD"
+    ],
+    "experience": [
+      {
+        "company": "Northwind Labs",
+        "title": "Software Engineer",
+        "startDate": "Jan 2021",
+        "endDate": "Present",
+        "bullets": [
+          "Built customer-facing dashboards in React and TypeScript used by 12k monthly active users.",
+          "Designed REST APIs in Node.js with PostgreSQL; reduced p95 latency by 18% through query tuning.",
+          "Partnered with product to ship features on two-week sprints; maintained 95%+ on-time delivery."
+        ]
+      },
+      {
+        "company": "Brightline Co",
+        "title": "Junior Developer",
+        "startDate": "Jun 2019",
+        "endDate": "Dec 2020",
+        "bullets": [
+          "Implemented UI components and unit tests for an internal admin portal.",
+          "Fixed production bugs and improved error logging across the checkout flow."
+        ]
+      }
+    ],
+    "projects": [],
+    "education": [
+      {
+        "institution": "State University",
+        "degree": "B.S. Computer Science",
+        "endDate": "2019"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "AWS Certified Cloud Practitioner",
+        "date": "2022"
+      }
+    ]
+  },
+  "jobDescription": {
+    "jobTitle": "Senior Full Stack Engineer",
+    "company": "Horizon Analytics",
+    "requiredSkills": [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "REST API design",
+      "PostgreSQL",
+      "5+ years software development"
+    ],
+    "preferredSkills": ["Next.js", "CI/CD", "AWS"],
+    "responsibilities": [
+      "Design and implement full-stack features for analytics dashboards",
+      "Collaborate with product and design on roadmap delivery",
+      "Improve API performance and observability",
+      "Mentor junior engineers on code quality and testing"
+    ],
+    "qualifications": [
+      "Bachelor's degree in CS or equivalent experience",
+      "Track record shipping production web applications"
+    ],
+    "tools": ["TypeScript", "React", "Node.js", "PostgreSQL", "Git", "Jest"],
+    "keywords": [
+      "full stack",
+      "TypeScript",
+      "React",
+      "Node.js",
+      "REST",
+      "PostgreSQL",
+      "Next.js",
+      "dashboards",
+      "APIs"
+    ],
+    "seniorityLevel": "Senior",
+    "domainSignals": ["B2B SaaS", "data analytics", "customer-facing web"]
+  },
+  "originalMatch": {
+    "overallScore": 62,
+    "skillCoverageScore": 58,
+    "responsibilityAlignmentScore": 55,
+    "keywordScore": 70,
+    "seniorityScore": 65,
+    "criticalMissingRequirements": [
+      "Explicit Next.js production experience",
+      "Formal mentoring experience called out in bullets"
+    ],
+    "explanation": "Strong overlap on TypeScript, React, Node.js, and PostgreSQL. Gaps in senior-level framing and Next.js-specific evidence."
+  },
+  "tailoredResume": {
+    "tailoredSummary": "Full-stack engineer with 5 years delivering TypeScript/React/Node.js products, including customer-facing dashboards and REST APIs backed by PostgreSQL.",
+    "tailoredSkills": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "PostgreSQL",
+      "REST APIs",
+      "Jest",
+      "CI/CD",
+      "Git"
+    ],
+    "tailoredExperience": [
+      {
+        "company": "Northwind Labs",
+        "title": "Software Engineer",
+        "bullets": [
+          {
+            "original": "Built customer-facing dashboards in React and TypeScript used by 12k monthly active users.",
+            "tailored": "Built customer-facing analytics-style dashboards in React and TypeScript (12k MAU), aligning with full-stack product delivery.",
+            "changeReason": "Emphasized analytics/dashboard context from the JD without adding new metrics.",
+            "keywordsAddressed": ["dashboards", "TypeScript", "React"],
+            "confidence": "high"
+          },
+          {
+            "original": "Designed REST APIs in Node.js with PostgreSQL; reduced p95 latency by 18% through query tuning.",
+            "tailored": "Designed REST APIs in Node.js with PostgreSQL; improved API performance via query tuning (18% p95 latency reduction).",
+            "changeReason": "Surfaced API performance alignment with JD responsibilities.",
+            "keywordsAddressed": ["REST", "Node.js", "PostgreSQL", "APIs"],
+            "confidence": "high"
+          },
+          {
+            "original": "Partnered with product to ship features on two-week sprints; maintained 95%+ on-time delivery.",
+            "tailored": "Collaborated with product and design on two-week sprint delivery (95%+ on-time).",
+            "changeReason": "Mirrored JD language on cross-functional collaboration.",
+            "keywordsAddressed": ["full stack"],
+            "confidence": "medium"
+          }
+        ]
+      }
+    ]
+  },
+  "tailoredMatch": {
+    "overallScore": 78,
+    "skillCoverageScore": 82,
+    "responsibilityAlignmentScore": 75,
+    "keywordScore": 85,
+    "seniorityScore": 70,
+    "criticalMissingRequirements": ["Formal mentoring experience"],
+    "explanation": "Improved keyword and responsibility alignment after truthful bullet reframing. Next.js still only listed in skills, not demonstrated in a dedicated bullet."
+  },
+  "gapAnalysis": {
+    "gaps": [
+      {
+        "name": "Next.js production experience",
+        "importance": "high",
+        "jdEvidence": "Preferred: Next.js App Router",
+        "resumeEvidence": "Next.js listed in skills; no dedicated project or bullet",
+        "suggestedAction": "Add a bullet only if you have shipped Next.js work; otherwise prepare to discuss transferability from React.",
+        "canSafelyAdd": false
+      },
+      {
+        "name": "Mentoring junior engineers",
+        "importance": "medium",
+        "jdEvidence": "Mentor junior engineers on code quality and testing",
+        "resumeEvidence": "No mentoring mentioned",
+        "suggestedAction": "Prepare interview examples of informal mentoring or code review leadership.",
+        "canSafelyAdd": false
+      }
+    ]
+  }
+}
